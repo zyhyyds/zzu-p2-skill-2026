@@ -1,0 +1,26 @@
+{
+  "schema": "apparatus-symbols/v1",
+  "unit_types": {
+    "pump": {"shape": "ellipse", "material_balance": true, "ports": ["inlet", "outlet"]},
+    "valve": {"shape": "ellipse", "material_balance": true, "ports": ["inlet", "outlet"]},
+    "reactor": {"shape": "rounded_rect", "material_balance": true, "ports": ["feed", "product", "vent"]},
+    "column": {"shape": "rounded_rect", "material_balance": true, "ports": ["top", "bottom", "feed"]},
+    "tank": {"shape": "rounded_rect", "material_balance": true, "ports": ["inlet", "outlet"]},
+    "mixer": {"shape": "rounded_rect", "material_balance": true, "ports": ["in_1", "in_2", "out"]},
+    "heat_exchanger": {"shape": "rounded_rect", "material_balance": true, "ports": ["hot_in", "hot_out", "cold_in", "cold_out"]},
+    "sensor": {"shape": "rounded_rect", "material_balance": false, "ports": ["signal"]},
+    "separator": {"shape": "rounded_rect", "material_balance": true, "ports": ["feed", "light", "heavy"]},
+    "source": {"shape": "rounded_rect", "material_balance": false, "ports": ["outlet"]},
+    "sink": {"shape": "rounded_rect", "material_balance": false, "ports": ["inlet"]},
+    "waste": {"shape": "rounded_rect", "material_balance": false, "ports": ["inlet"]}
+  },
+  "stream_kinds": {
+    "material": {"color": "#1F4E79", "dash": "solid"},
+    "energy": {"color": "#C0504D", "dash": "7 4"},
+    "information": {"color": "#2E7D32", "dash": "2 4"},
+    "recycle": {"color": "#00838F", "dash": "8 3 2 3"},
+    "waste": {"color": "#6A1B9A", "dash": "7 4"},
+    "dependency": {"color": "#555555", "dash": "2 4"},
+    "uncertain": {"color": "#888888", "dash": "7 4"}
+  }
+}

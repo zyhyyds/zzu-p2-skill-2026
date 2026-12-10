@@ -1,0 +1,26 @@
+{
+  "title": "[EXAMPLE ONLY] 实验流程与结构关系（合成示例，非正式案例）",
+  "profile": "diagram",
+  "width": 1150,
+  "height": 700,
+  "units": [
+    {"id": "sample", "label": "样品", "type": "entity", "x": 80, "y": 120, "w": 180, "h": 86, "evidence": "methods p.2 sample"},
+    {"id": "pretreat", "label": "预处理", "type": "process", "x": 340, "y": 120, "w": 200, "h": 86, "evidence": "methods p.2 pretreatment"},
+    {"id": "assay", "label": "检测", "type": "process", "x": 620, "y": 120, "w": 190, "h": 86, "evidence": "methods p.3 assay"},
+    {"id": "readout", "label": "读出", "type": "entity", "x": 620, "y": 330, "w": 190, "h": 86, "evidence": "methods p.3 readout"}
+  ],
+  "streams": [
+    {"id": "r1", "from": "sample", "to": "pretreat", "kind": "upstream", "label": "1", "evidence": "methods p.2"},
+    {"id": "r2", "from": "pretreat", "to": "assay", "kind": "upstream", "label": "2", "evidence": "methods p.3"},
+    {"id": "r3", "from": "assay", "to": "readout", "kind": "causal", "label": "produces", "evidence": "methods p.3"},
+    {"id": "r4", "from": "sample", "to": "readout", "kind": "parallel", "label": "control", "evidence": "methods p.3 control"}
+  ],
+  "legend": [
+    {"kind": "upstream", "label": "流程上游"},
+    {"kind": "causal", "label": "因果"},
+    {"kind": "parallel", "label": "并列/对照"}
+  ],
+  "annotations": [
+    {"text": "[EXAMPLE ONLY] 只演示关系语法；正式案例必须把每个节点/边映射到真实材料。", "x": 30, "y": 660, "size": 12}
+  ]
+}
