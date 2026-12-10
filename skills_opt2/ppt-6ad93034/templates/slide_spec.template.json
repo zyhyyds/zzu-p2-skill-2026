@@ -1,0 +1,23 @@
+{
+  "title": "示例：论文转学术 PPT（非正式案例结果）",
+  "template": "/input/template.pptx",
+  "starting_deck": "/input/starting_deck.pptx",
+  "slides": [
+    {
+      "title": "研究问题：一句话主张",
+      "bullets": ["证据 1（论文 p.2）", "证据 2（论文 Fig.1）"],
+      "notes": "讲稿提示：先说明问题为什么重要，再说明本文如何回答；不要重复页面文字。",
+      "layout": "Title and Content",
+      "figure": "/app/work/figure.png",
+      "evidence": "paper.pdf#page=2; Fig.1",
+      "intent": "背景与目标"
+    },
+    {
+      "title": "方法与结果边界",
+      "bullets": ["方法名称来自论文 Methods", "数字保留原文单位与精度"],
+      "notes": "过渡：基于上述方法，下面看关键证据与边界。",
+      "layout": "Title and Content",
+      "evidence": "paper.pdf#page=3, Methods"
+    }
+  ]
+}

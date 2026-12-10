@@ -1,0 +1,33 @@
+{
+  "title": "[EXAMPLE ONLY] 连续流反应装置（合成示例，非正式案例）",
+  "profile": "apparatus",
+  "width": 1200,
+  "height": 720,
+  "units": [
+    {"id": "feed", "label": "进料罐", "type": "source", "role": "source", "x": 60, "y": 120, "w": 160, "h": 86, "evidence": "methods p.2 feed section"},
+    {"id": "p1", "label": "进料泵", "tag": "P-1", "type": "pump", "x": 280, "y": 120, "w": 170, "h": 86, "evidence": "methods p.2 pump P-1"},
+    {"id": "r1", "label": "连续流反应器", "tag": "R-1", "type": "reactor", "x": 520, "y": 110, "w": 220, "h": 100, "evidence": "methods p.3 reactor R-1"},
+    {"id": "p2", "label": "循环泵", "tag": "P-2", "type": "pump", "x": 520, "y": 330, "w": 170, "h": 86, "evidence": "methods p.3 recycle pump P-2"},
+    {"id": "waste", "label": "废液", "type": "waste", "role": "waste", "x": 850, "y": 110, "w": 150, "h": 86, "evidence": "methods p.3 waste line"}
+  ],
+  "steps": [
+    {"number": 1, "label": "进料", "depends_on": []},
+    {"number": 2, "label": "反应", "depends_on": [1]},
+    {"number": 3, "label": "循环/排废", "depends_on": [2]}
+  ],
+  "streams": [
+    {"id": "s1", "from": "feed", "to": "p1", "kind": "material", "label": "feed", "evidence": "methods p.2"},
+    {"id": "s2", "from": "p1", "to": "r1", "kind": "material", "label": "P-1 feed", "evidence": "methods p.2"},
+    {"id": "s3", "from": "r1", "to": "waste", "kind": "waste", "label": "effluent", "evidence": "methods p.3"},
+    {"id": "s4", "from": "r1", "to": "p2", "kind": "recycle", "label": "recycle", "evidence": "methods p.3"},
+    {"id": "s5", "from": "p2", "to": "r1", "kind": "recycle", "label": "return", "evidence": "methods p.3"}
+  ],
+  "legend": [
+    {"kind": "material", "label": "物料"},
+    {"kind": "recycle", "label": "回流"},
+    {"kind": "waste", "label": "排废"}
+  ],
+  "annotations": [
+    {"text": "[EXAMPLE ONLY] 所有位号/流向均来自示例 Methods；正式案例必须读真实文件。", "x": 30, "y": 680, "size": 12}
+  ]
+}

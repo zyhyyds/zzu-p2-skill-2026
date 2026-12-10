@@ -1,0 +1,21 @@
+{
+  "title": "示例：实体关系示意图（非正式案例结果）",
+  "width": 1200,
+  "height": 800,
+  "auto_layout": true,
+  "nodes": [
+    {"id": "n1", "label": "实体A", "shape": "rounded", "layer": "entities", "evidence": "e-001"},
+    {"id": "n2", "label": "实体B", "shape": "ellipse", "layer": "entities", "evidence": "e-002"}
+  ],
+  "edges": [
+    {"from": "n1", "to": "n2", "kind": "activate", "label": "促进", "layer": "relations", "evidence": "e-003"},
+    {"from": "n2", "to": "n1", "kind": "inhibit", "label": "抑制", "layer": "relations", "evidence": "e-004"}
+  ],
+  "charts": [
+    {"id": "c1", "type": "bar", "title": "示例数据", "x": 700, "y": 120, "w": 440, "h": 280,
+     "labels": ["组1", "组2"], "values": [1.2, 2.4], "y_label": "相对表达量", "evidence": "e-005"}
+  ],
+  "panels": [{"id": "p1", "title": "上游", "x": 30, "y": 30, "w": 540, "h": 700, "layer": "panels"}],
+  "legend": [{"label": "激活", "color": "#2E7D32"}, {"label": "抑制", "color": "#B3261E"}],
+  "annotations": [{"text": "标签与图层可编辑；来源见 evidence_map", "x": 30, "y": 770, "size": 12}]
+}
