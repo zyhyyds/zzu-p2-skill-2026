@@ -1,0 +1,27 @@
+{
+  "title": "[EXAMPLE ONLY] 受体—激酶通路（合成示例，非正式案例）",
+  "profile": "pathway",
+  "width": 1150,
+  "height": 720,
+  "units": [
+    {"id": "egfr", "label": "EGFR", "type": "protein", "entity_type": "protein", "compartment": "membrane", "x": 100, "y": 120, "w": 180, "h": 86, "evidence": "results p.4 receptor"},
+    {"id": "grb2", "label": "GRB2", "type": "protein", "entity_type": "protein", "compartment": "cytoplasm", "x": 380, "y": 120, "w": 180, "h": 86, "evidence": "results p.4 adaptor"},
+    {"id": "erk", "label": "ERK", "type": "protein", "entity_type": "protein", "compartment": "cytoplasm", "x": 660, "y": 120, "w": 180, "h": 86, "evidence": "results p.5 kinase"},
+    {"id": "nucleus", "label": "细胞核", "type": "compartment", "entity_type": "compartment", "compartment": "nucleus", "x": 880, "y": 300, "w": 220, "h": 180, "evidence": "results p.5 nuclear translocation"}
+  ],
+  "streams": [
+    {"id": "e1", "from": "egfr", "to": "grb2", "kind": "bind", "label": "recruit", "evidence": "results p.4"},
+    {"id": "e2", "from": "grb2", "to": "erk", "kind": "activate", "label": "activate", "evidence": "results p.5"},
+    {"id": "e3", "from": "erk", "to": "nucleus", "kind": "transport", "label": "translocate", "evidence": "results p.5"},
+    {"id": "e4", "from": "nucleus", "to": "egfr", "kind": "inhibit", "label": "feedback", "evidence": "discussion p.7 feedback"}
+  ],
+  "legend": [
+    {"kind": "bind", "label": "结合"},
+    {"kind": "activate", "label": "激活"},
+    {"kind": "transport", "label": "转运"},
+    {"kind": "inhibit", "label": "抑制/反馈"}
+  ],
+  "annotations": [
+    {"text": "[EXAMPLE ONLY] 受体在膜、ERK 在胞质、核内反馈；正式案例必须读真实材料。", "x": 30, "y": 680, "size": 12}
+  ]
+}
