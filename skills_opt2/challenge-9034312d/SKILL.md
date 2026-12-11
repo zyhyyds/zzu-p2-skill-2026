@@ -5,13 +5,15 @@ description: "用于实验装置图与技术路线图：依据真实方法材料
 
 # 实验装置图与技术路线图
 
-核心原则：**先建 IR，再做语义硬校验，最后才渲染**。一根反向箭头、一个漏标位号、一条凭常识补出的连接，都会改变科学含义。所有实体、连接、步骤、数值必须从真实输入文件逐条抽取，并在 `evidence` 写明定位。
+判断做对只看三件事：**图上每个实体能追溯到输入材料**、**实体间的连接与先后顺序成立**、**交付物能被别人打开/修改并复跑出同一张图**。不看图多漂亮。核心原则：**先建 IR，再做语义硬校验，最后才渲染**。一根反向箭头、一个漏标位号、一条凭常识补出的连接，都会改变科学含义。
 
-## 0. 环境与契约探测
+## 0. 先保底 + 环境与契约探测
+**立刻执行保底**（读取真实输入，写 partial `result.json` 骨架；超时/失败时至少保留这份诚实结果）：
 ```bash
+python3 /skills/weekly-skill/scripts/prepare_case.py --input /input --work /app/work --output /app/output
 python3 /skills/weekly-skill/scripts/probe_case.py --input /input --work /app/work
 ```
-读 `/app/work/env_probe.json`：`case_id`、`output_contract`、真实源文件、是否有起始 SVG、可用字体与渲染器。先写一个 partial `result.json` 保底，再继续。
+读 `/app/work/env_probe.json`：`case_id`、`output_contract`、真实源文件、是否有起始 SVG、可用字体与渲染器。
 
 ## 1. 真实材料抽取
 读 `/input` 下的 PDF/表格/文本/起始 SVG，以及本题专项约定：
@@ -57,8 +59,9 @@ python3 /skills/weekly-skill/scripts/build_result.py --case-json /input/case.jso
 ## 硬红线
 - 方向/层级/位号/步骤顺序必须与来源一致；不确定连接不得补成实线。
 - 同类实体 ≥2 必须唯一 tag；基因/蛋白/复合物/区室不得混用。
-- 可编辑 SVG 是主交付，PDF/PNG 只是预览。
-- `GITHUB_URL.txt` 第一行保留公开链接；不写令牌、密码、个人路径。
+- 可编辑 SVG 是主交付（命名图层、真实 `<text>`、可复跑），PDF/PNG 只是预览。
+- 同类部件唯一位号、步骤编号连续、物料流无死端；主序列/并行支路/回流/终止条件明确，图例与线型一致。
+- `GITHUB_URL.txt` 第一行写公开仓库直达 URL，**第二行写入口文件 `SKILL.md`**；不写令牌、密码、个人路径。
 - 预算 900s/64 请求：先保存可审计基线，再迭代；部分完成要写 `status=partial` 与缺口。
 
 ## 异常
