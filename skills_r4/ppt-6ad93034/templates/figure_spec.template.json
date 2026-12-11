@@ -1,0 +1,90 @@
+{
+  "annotations": [
+    {
+      "size": 12,
+      "text": "标签与图层可编辑；来源见 evidence_map",
+      "x": 30,
+      "y": 770
+    }
+  ],
+  "auto_layout": true,
+  "charts": [
+    {
+      "evidence": "e-005",
+      "h": 280,
+      "id": "c1",
+      "labels": [
+        "组1",
+        "组2"
+      ],
+      "title": "示例数据",
+      "type": "bar",
+      "values": [
+        1.2,
+        2.4
+      ],
+      "w": 440,
+      "x": 700,
+      "y": 120,
+      "y_label": "相对表达量"
+    }
+  ],
+  "edges": [
+    {
+      "evidence": "e-003",
+      "from": "n1",
+      "kind": "activate",
+      "label": "促进",
+      "layer": "relations",
+      "to": "n2"
+    },
+    {
+      "evidence": "e-004",
+      "from": "n2",
+      "kind": "inhibit",
+      "label": "抑制",
+      "layer": "relations",
+      "to": "n1"
+    }
+  ],
+  "height": 800,
+  "legend": [
+    {
+      "color": "#2E7D32",
+      "label": "激活"
+    },
+    {
+      "color": "#B3261E",
+      "label": "抑制"
+    }
+  ],
+  "nodes": [
+    {
+      "evidence": "e-001",
+      "id": "n1",
+      "label": "实体A",
+      "layer": "entities",
+      "shape": "rounded"
+    },
+    {
+      "evidence": "e-002",
+      "id": "n2",
+      "label": "实体B",
+      "layer": "entities",
+      "shape": "ellipse"
+    }
+  ],
+  "panels": [
+    {
+      "h": 700,
+      "id": "p1",
+      "layer": "panels",
+      "title": "上游",
+      "w": 540,
+      "x": 30,
+      "y": 30
+    }
+  ],
+  "title": "示例：实体关系示意图（非正式案例结果）",
+  "width": 1200
+}
