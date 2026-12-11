@@ -1,1 +1,2 @@
 https://github.com/zyhyyds/zzu-p2-skill-2026/tree/main/skills_v3/graphical-abstract-7030fff2
+SKILL.md
