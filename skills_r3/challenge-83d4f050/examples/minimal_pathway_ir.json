@@ -1,0 +1,116 @@
+{
+  "annotations": [
+    {
+      "size": 12,
+      "text": "[EXAMPLE ONLY] 受体在膜、ERK 在胞质、核内反馈；正式案例必须读真实材料。",
+      "x": 30,
+      "y": 680
+    }
+  ],
+  "height": 720,
+  "legend": [
+    {
+      "kind": "bind",
+      "label": "结合"
+    },
+    {
+      "kind": "activate",
+      "label": "激活"
+    },
+    {
+      "kind": "transport",
+      "label": "转运"
+    },
+    {
+      "kind": "inhibit",
+      "label": "抑制/反馈"
+    }
+  ],
+  "profile": "pathway",
+  "streams": [
+    {
+      "evidence": "results p.4",
+      "from": "egfr",
+      "id": "e1",
+      "kind": "bind",
+      "label": "recruit",
+      "to": "grb2"
+    },
+    {
+      "evidence": "results p.5",
+      "from": "grb2",
+      "id": "e2",
+      "kind": "activate",
+      "label": "activate",
+      "to": "erk"
+    },
+    {
+      "evidence": "results p.5",
+      "from": "erk",
+      "id": "e3",
+      "kind": "transport",
+      "label": "translocate",
+      "to": "nucleus"
+    },
+    {
+      "evidence": "discussion p.7 feedback",
+      "from": "nucleus",
+      "id": "e4",
+      "kind": "inhibit",
+      "label": "feedback",
+      "to": "egfr"
+    }
+  ],
+  "title": "[EXAMPLE ONLY] 受体—激酶通路（合成示例，非正式案例）",
+  "units": [
+    {
+      "compartment": "membrane",
+      "entity_type": "protein",
+      "evidence": "results p.4 receptor",
+      "h": 86,
+      "id": "egfr",
+      "label": "EGFR",
+      "type": "protein",
+      "w": 180,
+      "x": 100,
+      "y": 120
+    },
+    {
+      "compartment": "cytoplasm",
+      "entity_type": "protein",
+      "evidence": "results p.4 adaptor",
+      "h": 86,
+      "id": "grb2",
+      "label": "GRB2",
+      "type": "protein",
+      "w": 180,
+      "x": 380,
+      "y": 120
+    },
+    {
+      "compartment": "cytoplasm",
+      "entity_type": "protein",
+      "evidence": "results p.5 kinase",
+      "h": 86,
+      "id": "erk",
+      "label": "ERK",
+      "type": "protein",
+      "w": 180,
+      "x": 660,
+      "y": 120
+    },
+    {
+      "compartment": "nucleus",
+      "entity_type": "compartment",
+      "evidence": "results p.5 nuclear translocation",
+      "h": 180,
+      "id": "nucleus",
+      "label": "细胞核",
+      "type": "compartment",
+      "w": 220,
+      "x": 880,
+      "y": 300
+    }
+  ],
+  "width": 1150
+}
