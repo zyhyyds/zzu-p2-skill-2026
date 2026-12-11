@@ -1,68 +1,72 @@
 ---
 name: weekly-skill
-description: "用于图形摘要生成：以问题、方法、结果、意义四要素组织一图，保证视觉层级清晰、图注与论文一致，交付可编辑SVG、真实PDF/PNG与来源映射。"
+description: "用于 Graphical Abstract 图形摘要：按研究问题-方法-核心结果-结论四面板组织单页图稿，固定面板坐标保证同输入结构可复现，逐实体/数值绑定源材料定位，映射颜色长度面积等视觉通道并配图例，交付命名图层可编辑SVG、真实PDF/PNG预览与来源映射。"
 ---
 
 # Graphical Abstract 图形摘要
 
-先读同目录 `REFERENCE.md` 的本题专项红线，再按下面顺序执行。不要提交预制答案，不要编造论文中不存在的数据、实体、图号或结论。
+本 Skill 从真实材料生成**单页四面板**图形摘要。判断做对不看图多精美，只看三件事：**①图中每个实体、关系、数值能追溯到来源材料 ②同样输入能稳定复现出结构一致的图稿 ③交付的是可继续编辑的源文件（SVG），不是位图**。不负责论文写作、统计分析、实验设计。
 
-## 0. 先保底
-立刻执行：
+## 1. Runtime Contract
+- Skill root: `${SKILL_DIR:-/skills/weekly-skill}`；输入 `/input/case.json`、`task.md` 与源材料；输出 `/app/output/`，工作区 `/app/work`。
+- 交付：命名图层可编辑 `figure.svg`、真实 `figure.pdf`/`figure.png`、`figure_spec.json`、`figure_ir_audit.json`、`svg_audit.json`、`evidence_map.json`，以及保留 `case_id` 与全部契约字段的 `result.json`。
+- 预算纪律（64 请求 / 900s）：Phase 4 先落一份可核验产物，再迭代。
+
+## 2. 六阶段确定性 SOP
+
+### Phase 0 探测环境与案例
 ```bash
-python3 /skills/weekly-skill/scripts/prepare_case.py --input /input --work /app/work --output /app/output
+python3 "$SKILL_DIR/scripts/probe_env_and_case.py" --case-json /input/case.json --out /app/work/env_probe.json
 ```
-它会读取真实 `case.json`/`task.md`、抽取 PDF/表格/文本并写入 `/app/output/result.json` 的 partial 骨架。超时或后续失败时，至少保留这份诚实结果。
+确认 `case_id`、`output_contract`、源材料、安全中文字体栈、渲染器可用性。
 
-## 1. 建证据索引
-读 `/app/work/case_summary.json`、`source_text.md`、`source_index.json`。写 `/app/work/evidence_map.json`，每条至少：
-```json
-{"element_id":"n1","claim":"实体/关系/数值/页级主张","source_file":"paper.pdf","locator":"page 3, Fig.2 caption","verbatim":"原文短句或数值","confidence":"high|medium|low"}
-```
-没有原文依据的内容不进入正式图稿或幻灯片；缺失写 `null` 并记入 uncertainty。
-
-### 1b. 渲染来源页（图形/装置/机制/摘要题必做）
+### Phase 1 落地保底 + 抽取证据
 ```bash
-python3 /skills/weekly-skill/scripts/render_sources.py --input /input --work /app/work
+python3 "$SKILL_DIR/scripts/prepare_case.py" --input /input --work /app/work --output /app/output
+python3 "$SKILL_DIR/scripts/render_sources.py" --input /input --work /app/work
 ```
-查看 `/app/work/pages/*.png` 中真实的图注、标签和箭头；若无法读图，只使用 `source_text.md` 中的图注，并在 uncertainty 写明“未读图”。不要凭题目标签补造实体或关系。
+读 `case_summary.json`、`source_text.md`、`source_index.json`，查看 `pages/*.png`。写 `evidence_map.json`（element_id / claim / source_file / locator / verbatim / confidence）。**每个实体、关系、数值都要有源定位**；无依据不进正式图，写进 `uncertainty`。
 
-## 2. 写结构化 spec
-图形类用 `/skills/weekly-skill/templates/figure_spec.template.json`，演示类用 `slide_spec.template.json`。每个 node/edge/chart/slide 都要带 `evidence`。数据图表先用真实表格取值，保留行级 locator；不要目测重画。
-
-## 3. 生成可编辑源文件
+### Phase 2 写四面板 spec + 前置审计
+写 `/app/work/figure_spec.json`，**严格四面板结构**（顺序固定，不随机布局）：
+- `panels`: 四个面板 `problem`（研究问题）、`method`（方法路线）、`results`（核心结果）、`conclusion`（结论），各有**固定坐标** `x/y/w/h` 与 `role`；同输入两次运行坐标必须一致。
+- `nodes`/`entities`: 每个带 `panel`、`kind`（分子/细胞/组织/材料/器件/样本）、`label`、`evidence`（源定位）、`x/y/w/h`。层级、位置、相互作用方向、尺度关系要显式。
+- `edges`/`streams`: 每个带 `source`、`target`、`kind`（激活/抑制/结合/修饰/转运/流向，语义不混用）、`evidence`。
+- `encoding`: 核心结果 → 颜色/长度/面积/亮度的映射；比例尺、单位、条件标签、**图例**都要有来源。
+- `font_family`: 安全中文字体栈。
 ```bash
-python3 /skills/weekly-skill/scripts/build_figure.py --spec /app/work/figure_spec.json --out /app/output/figure.svg
-python3 /skills/weekly-skill/scripts/build_deck.py --spec /app/work/slide_spec.json --out /app/output/deck.pptx
+python3 "$SKILL_DIR/scripts/audit_figure.py" --mode pre --spec /app/work/figure_spec.json --out /app/output/figure_ir_audit.json
 ```
-- 有起始 SVG/PPTX/模板时，先复制或打开起点再局部修改，保留图层、母版、版式与未涉及的页；在 change_log 逐条写 before → after → evidence。
-- SVG 必须有真实 `<text>` 与命名 `<g id="layer-...">`；PPTX 必须有可编辑文本框与 notes。
-- 字体回退链：Noto Sans CJK SC / Source Han Sans SC / Microsoft YaHei / PingFang SC。
+必须 `passed=true` 且 `errors=[]`（四面板齐全、边端点有效、图例覆盖所有 kind、步骤连续）；按提示改 spec 再跑。**前置审计不过不许画图。**
 
-## 4. 真实导出
+### Phase 3 生成可编辑 SVG
 ```bash
-python3 /skills/weekly-skill/scripts/export_preview.py --output /app/output --work /app/work
+python3 "$SKILL_DIR/scripts/build_figure.py" --spec /app/work/figure_spec.json --out /app/output/figure.svg
 ```
-有渲染器就产出真实 PDF/PNG；没有就记录真实失败原因，绝不用空白文件冒充。检查文字溢出、遮挡、箭头反向、图例错配、字体方框、页面裁切；有问题回到 spec 改后重生成。
+**图形摘要只出 SVG（可编辑矢量），不要生成 deck.pptx。** SVG 必须有真实 `<text>`（禁止文字转曲）与命名图层 `layer-*`；`build_figure.py` 用 spec 的 `panels` 生成四面板，坐标固定保证复现。有起始 SVG 时做保源编辑，保留图层、逐条写 change_log。
 
-## 5. 汇总、完成度门禁与自检
+### Phase 4 渲染预览 + 后置审计
 ```bash
-python3 /skills/weekly-skill/scripts/finalize.py --input /input --output /app/output --work /app/work --values /app/work/result_values.json
-python3 /skills/weekly-skill/scripts/audit_outputs.py --input /input --output /app/output --work /app/work
-python3 /skills/weekly-skill/scripts/check.py --input /input --output /app/output --work /app/work
+python3 "$SKILL_DIR/scripts/export_preview.py" --output /app/output --work /app/work
+python3 "$SKILL_DIR/scripts/audit_figure.py" --mode post --svg /app/output/figure.svg --output /app/output --out /app/output/svg_audit.json
 ```
-`finalize.py` 会从真实产物自动填 `artifacts`/`sources`/`evidence_map`/`export_checks` 和输出契约字段；不能映射的字段会进 uncertainty，需按真实产物补齐。
+`svg_audit.json` 必须 `passed=true`：可编辑文本、命名图层、data-evidence、真实 PDF/PNG 存在且非空。目视 PNG 核对：四面板顺序与完整性、中文无方框、文字无溢出、图例与编码一致、灰度可读性、无画布超限；有问题回 Phase 2。**同输入再跑一次，确认结构一致（复现性）。**
 
-**完成度门禁**：`audit_outputs.py` 必须达到 6/6，且 `empty_contract_fields` 为空；未通过时按 hint 补证据、图例、预览或契约字段后再跑，不能直接把半成品当完成品。
+### Phase 5 完成度门禁 + 契约封包
+```bash
+python3 "$SKILL_DIR/scripts/finalize.py" --input /input --output /app/output --work /app/work --values /app/work/result_values.json
+python3 "$SKILL_DIR/scripts/audit_outputs.py" --input /input --output /app/output --work /app/work
+python3 "$SKILL_DIR/scripts/check.py" --input /input --output /app/output --work /app/work
+```
+`audit_outputs.py` 须 6/6 且 `empty_contract_fields` 为空；`result.json` 保留 `case_id` 与全部契约字段，补齐 `sources`、`evidence_map`、`change_log`、`uncertainty`、`export_checks`。
 
-**两轮策略**：先做基线（source → spec → SVG/PPTX），再补全（证据、图例、预览、契约字段）；每轮结束都保存，避免超时丢产物。
+## 3. 硬约束
+- **四面板**：问题→方法→核心结果→结论，顺序固定、坐标固定、每面板一个叙事角色，不随机布局。
+- **可溯源**：每个实体/关系/数值有源定位；图例、单位、比例尺与编码一致。
+- **可编辑**：SVG 是主交付，命名图层、真实文本；PDF/PNG 仅预览，禁止位图/文字转曲。
+- **可复现**：同输入两次运行结构一致；记录 DPI、字体嵌入、灰度可读性。
+- `GITHUB_URL.txt` 第一行写公开仓库直达 URL，**第二行写入口文件 `SKILL.md`**；不写令牌、账号或无效链接。
+- 时间不足先保存可核验产物与 partial result。
 
-## 硬约束
-- 实体、关系方向、层级、数值、单位、图号、页码必须可回溯；抑制不能画成激活，上下游不能颠倒。
-- 图例、颜色、线宽、节点大小/面积与数据表逐项一致；同一语义只用一种明确的箭头类型。
-- PDF/PNG 只是预览，不能替代可编辑 SVG/PPTX；禁止把文字转曲或只交位图。
-- 不写未实测的分数、对照结论或无效 GitHub 链接；`GITHUB_URL.txt` 第一行必须保留公开直达链接；不写账号、令牌、密码。
-- 时间不足时先保存已有真实产物与 partial result，再逐步改进。
-
-## 异常
-材料缺失、PDF 无文本层、字体缺失、导出器不可用、模板槽位不足、数值冲突：按 `REFERENCE.md` 的降级清单处理，并写入 `result.json` 的 `uncertainty` 与 `export_checks`。
+## 4. 异常
+材料缺关键数值、实体歧义、文字溢出、字体缺失、画布超限、渲染失败：按 `REFERENCE.md` 降级清单处理并写入 `uncertainty`，不得伪造数据或预览。
