@@ -1,6 +1,6 @@
 ---
 name: weekly-skill
-输入是 /input/case.json、/input/task.md 与随附素材，产物写入落盘 /app/output。description: "用于实验装置图与技术路线图：当任务要求基于固定科研素材完成装置与技术路线图，并交付产物可编辑源文件、真实有效的 PDF/PNG 预览产物、来源映射与异常记录时使用。"
+description: "用于实验装置图与技术路线图：当任务要求依据固定科研材料完成装置与技术路线图，并交付可编辑源文件、真实 PDF/PNG 预览、来源映射与异常记录时使用。输入是 /input/case.json、/input/task.md 与随附材料，产物写入 /app/output。"
 ---
 
 # 实验装置图与技术路线图
