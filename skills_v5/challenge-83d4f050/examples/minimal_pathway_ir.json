@@ -1,0 +1,44 @@
+{
+  "title": "[EXAMPLE ONLY] 受体—激酶通路（合成示例，非正式案例）",
+  "profile": "pathway",
+  "width": 1150,
+  "height": 760,
+  "panels": [
+    {"id": "p-membrane", "title": "细胞膜 (membrane)", "x": 40, "y": 60, "w": 560, "h": 180, "stroke": "#94A3B8"},
+    {"id": "p-cytoplasm", "title": "胞质 (cytoplasm)", "x": 40, "y": 270, "w": 780, "h": 200, "stroke": "#94A3B8"},
+    {"id": "p-nucleus", "title": "细胞核 (nucleus)", "x": 860, "y": 60, "w": 250, "h": 340, "stroke": "#B3261E"}
+  ],
+  "units": [
+    {"id": "egfr", "label": "EGFR", "type": "protein", "entity_type": "protein", "compartment": "membrane", "x": 100, "y": 110, "w": 180, "h": 86, "evidence": "results p.4 receptor"},
+    {"id": "egfr-gene", "label": "gene: EGFR", "type": "gene", "entity_type": "gene", "compartment": "nucleus", "x": 900, "y": 100, "w": 170, "h": 70, "evidence": "results p.5 gene locus"},
+    {"id": "grb2", "label": "GRB2", "type": "protein", "entity_type": "protein", "compartment": "cytoplasm", "x": 100, "y": 320, "w": 180, "h": 86, "evidence": "results p.4 adaptor"},
+    {"id": "erk", "label": "ERK", "type": "protein", "entity_type": "protein", "compartment": "cytoplasm", "x": 420, "y": 320, "w": 180, "h": 86, "evidence": "results p.5 kinase"},
+    {"id": "nucleus-resp", "label": "核内响应复合物", "type": "complex", "entity_type": "complex", "compartment": "nucleus", "x": 900, "y": 230, "w": 180, "h": 70, "evidence": "results p.5 nuclear translocation"}
+  ],
+  "streams": [
+    {"id": "e1", "from": "egfr", "to": "grb2", "kind": "bind", "label": "recruit", "evidence": "results p.4"},
+    {"id": "e2", "from": "grb2", "to": "erk", "kind": "activate", "label": "activate", "evidence": "results p.5"},
+    {"id": "e3", "from": "erk", "to": "nucleus-resp", "kind": "transport", "label": "translocate", "evidence": "results p.5"},
+    {"id": "e4", "from": "nucleus-resp", "to": "egfr-gene", "kind": "activate", "label": "express", "evidence": "results p.5"},
+    {"id": "e5", "from": "nucleus-resp", "to": "egfr", "kind": "inhibit", "label": "feedback", "evidence": "discussion p.7 feedback"},
+    {"id": "e6", "from": "grb2", "to": "erk", "kind": "uncertain", "label": "cross-talk?", "evidence": "uncertain: discussion p.8 提及但未确证", "uncertain": true}
+  ],
+  "steps": [
+    {"number": 1, "label": "配体结合与受体二聚 (membrane)", "x": 60, "y": 250, "depends_on": []},
+    {"number": 2, "label": "胞质级联磷酸化 (cytoplasm)", "x": 60, "y": 485, "depends_on": [1]},
+    {"number": 3, "label": "核内转录响应与反馈 (nucleus)", "x": 60, "y": 530, "depends_on": [2]}
+  ],
+  "legend": [
+    {"kind": "bind", "label": "结合"},
+    {"kind": "activate", "label": "激活"},
+    {"kind": "transport", "label": "转运"},
+    {"kind": "inhibit", "label": "抑制/反馈"},
+    {"kind": "uncertain", "label": "不确定连接"}
+  ],
+  "data_encoding": [
+    {"channel": "color", "field": "磷酸化水平", "unit": "log2FC", "mapping": "绿=上调 红=下调"}
+  ],
+  "annotations": [
+    {"text": "[EXAMPLE ONLY] 受体在膜、ERK 在胞质、核内反馈；正式案例必须读真实材料。", "x": 30, "y": 730, "size": 12}
+  ]
+}
